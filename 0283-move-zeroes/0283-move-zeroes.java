@@ -1,15 +1,14 @@
-class Solution 
-{
+class Solution {
     public void moveZeroes(int[] nums) 
     {
-        int k = 0, n = nums.length;
-        for (int i = 0; i < n; ++i) 
-        {
-            if (nums[i] != 0) 
-            {
-                int t = nums[i];
-                nums[i] = nums[k];
-                nums[k++] = t;
+        int insertPos = 0;
+         // Move all negative numbers to the front
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != 0) {
+                int temp = nums[insertPos];
+                nums[insertPos] = nums[i];
+                nums[i] = temp;
+                insertPos++;
             }
         }
     }
